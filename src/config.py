@@ -28,5 +28,7 @@ VERDE = (40, 190, 105)
 AMARELO = (245, 190, 55)
 VERMELHO = (220, 75, 75)
 
-# Caminho do arquivo de recorde
+
 CAMINHO_RECORDE = "data/recorde.txt"
+CAMINHO_RANKING = "data/ranking.txt"
+MAX_RANKING = 5

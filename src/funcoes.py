@@ -52,7 +52,15 @@ def limitar_valor(valor, minimo, maximo):
     return valor
 
 
-def criar_item(posicoes_ocupadas):
+def contar_itens_por_tipo(itens, tipo):
+    """
+    Conta quantos itens de um determinado tipo existem na lista.
+    """
+
+    return sum(1 for item in itens if item["tipo"] == tipo)
+
+
+def criar_item(posicoes_ocupadas, tipo_forcado=None):
     """
     Cria um dado em uma posição livre.
 
@@ -73,11 +81,14 @@ def criar_item(posicoes_ocupadas):
 
     posicao = random.choice(posicoes_disponiveis)
 
-    tipo = random.choices(
-        ["confiavel", "falso", "pessoal"],
-        weights=[55, 25, 20],
-        k=1
-    )[0]
+    if tipo_forcado is not None:
+        tipo = tipo_forcado
+    else:
+        tipo = random.choices(
+            ["confiavel", "falso", "pessoal"],
+            weights=[55, 25, 20],
+            k=1
+        )[0]
 
     return {
         "posicao": posicao,
@@ -87,21 +98,27 @@ def criar_item(posicoes_ocupadas):
 
 def iniciar_partida():
     """
-    Inicializa os elementos da partida.
+    Inicializa os elementos da partida garantindo ao menos 1 item confiável.
     """
 
     jogador = (1, 1)
 
     itens = []
 
-    for _ in range(QUANTIDADE_ITENS):
+    for indice in range(QUANTIDADE_ITENS):
 
         posicoes_ocupadas = (
             [jogador]
             + [item["posicao"] for item in itens]
         )
 
-        item = criar_item(posicoes_ocupadas)
+        # Garante que pelo menos 1 item confiável exista desde o início.
+        tipo_forcado = "confiavel" if indice == 0 else None
+
+        item = criar_item(
+            posicoes_ocupadas,
+            tipo_forcado=tipo_forcado
+        )
 
         if item is not None:
             itens.append(item)
@@ -152,7 +169,7 @@ def mover_jogador(partida, tecla):
 def verificar_coleta(partida):
     """
     Verifica se o robô coletou algum dado.
-    Aplica os pontos ou penalidades.
+    Aplica os pontos ou penalidades e garante ao menos 1 item confiável.
     """
 
     posicao_jogador = partida["jogador"]
@@ -191,7 +208,17 @@ def verificar_coleta(partida):
                 + [i["posicao"] for i in partida["itens"]]
             )
 
-            novo_item = criar_item(posicoes_ocupadas)
+            # Se não sobrar nenhum item confiável, força o próximo a ser confiável.
+            restam_confiaveis = contar_itens_por_tipo(
+                partida["itens"],
+                "confiavel"
+            )
+            tipo_forcado = "confiavel" if restam_confiaveis < 1 else None
+
+            novo_item = criar_item(
+                posicoes_ocupadas,
+                tipo_forcado=tipo_forcado
+            )
 
             if novo_item is not None:
                 partida["itens"].append(novo_item)
