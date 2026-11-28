@@ -35,7 +35,7 @@ O objetivo é coletar "Dados confiáveis" antes do tempo acabar, evitar "Dados f
 - Cada dado confiável coletado acrescenta 10 pontos à pontuação.
 - Cada dado falso coletado retira 5 pontos.
 - Coletar dados pessoais faz o jogador perder uma vida.
-- O jogador começa com 3 vidas e tem 90 segundos para completar o objetivo.
+- O jogador começa com 3 vidas e tem 120 segundos para completar o objetivo.
 
 ## Controles
 
