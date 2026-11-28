@@ -17,7 +17,13 @@ Projeto final da disciplina de Introdução a Algoritmos/Programação, desenvol
 
 ## Descrição do jogo
 
-O jogador controla um robô usando as setas do teclado. Existem itens espalhados pela tela. "Dados confiáveis" dão pontos. "Dados falsos" fazem o jogador perder pontos. "Dados pessoais" representam um risco e devem ser evitados. Ao alcançar uma pontuação mínima, o jogador vence. Se o tempo acabar ou as vidas chegarem a zero, perde.
+O jogador controla um robô usando as setas do teclado.
+Existem itens espalhados pela tela.
+"Dados confiáveis" dão pontos.
+"Dados falsos" fazem o jogador perder pontos.
+"Dados pessoais" representam um risco e devem ser evitados.
+Ao alcançar uma pontuação mínima, o jogador vence.
+Se o tempo acabar ou as vidas chegarem a zero, perde.
 
 ## Objetivo do jogador
 
