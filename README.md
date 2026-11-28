@@ -1,15 +1,10 @@
-# Nome do Jogo
+# Caça Dados
 
 Projeto final da disciplina de Introdução a Algoritmos/Programação, desenvolvido com Python e Pygame.
 
-Este repositório é um template para os grupos da disciplina. A proposta é começar com uma base funcional e evoluir o jogo ao longo do semestre.
-
 ## Integrantes do grupo
 
-- Nome do integrante 1
-- Nome do integrante 2
-- Nome do integrante 3
-- Nome do integrante 4
+- Guilherme Miranda Nascimento
 
 ## Estrutura do projeto
 
@@ -22,42 +17,26 @@ Este repositório é um template para os grupos da disciplina. A proposta é com
 
 ## Descrição do jogo
 
-Descreva brevemente a ideia principal do jogo.
-
-Exemplo:
-
-> O jogo consiste em controlar um personagem que deve coletar moedas e evitar obstáculos. O jogador ganha pontos ao coletar itens e perde vidas ao colidir com obstáculos. A partida termina quando o tempo acaba ou quando o jogador perde todas as vidas.
+O jogador controla um robô usando as setas do teclado. Existem itens espalhados pela tela. "Dados confiáveis" dão pontos. "Dados falsos" fazem o jogador perder pontos. "Dados pessoais" representam um risco e devem ser evitados. Ao alcançar uma pontuação mínima, o jogador vence. Se o tempo acabar ou as vidas chegarem a zero, perde.
 
 ## Objetivo do jogador
 
-Explique o que o jogador precisa fazer para vencer ou avançar no jogo.
-
-Exemplo:
-
-> O objetivo é coletar a maior quantidade possível de itens antes que o tempo acabe, evitando colisões com os obstáculos.
+O objetivo é coletar "Dados confiáveis" antes do tempo acabar, evitar "Dados falsos" e "Dados pessoais" para não perder vidas.
 
 ## Regras do jogo
 
-Liste as principais regras do jogo.
-
-Exemplo:
-
-- O jogador se movimenta usando as setas do teclado.
-- Cada item coletado aumenta a pontuação.
-- Colidir com um obstáculo reduz a quantidade de vidas.
-- A partida termina quando o jogador perde todas as vidas ou quando o tempo acaba.
+- O jogador controla um robô utilizando as setas do teclado.
+- Cada dado confiável coletado acrescenta 10 pontos à pontuação.
+- Cada dado falso coletado retira 5 pontos.
+- Coletar dados pessoais faz o jogador perder uma vida.
+- O jogador começa com 3 vidas e tem 90 segundos para completar o objetivo.
 
 ## Controles
-
-Informe as teclas ou comandos utilizados no jogo.
-
-Exemplo:
 
 - Seta para cima: mover para cima
 - Seta para baixo: mover para baixo
 - Seta para esquerda: mover para esquerda
 - Seta para direita: mover para direita
-- Espaço: realizar ação
 - ESC: sair do jogo
 
 ## Como executar o projeto
